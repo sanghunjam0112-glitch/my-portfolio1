@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>사미라 공략 웹사이트</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap');
+
+  body {
+    margin: 0; padding: 0;
+    font-family: 'Nanum Gothic', sans-serif;
+    background: url('https://cdn.discordapp.com/attachments/1494357157573820518/1495184536349180145/360.png?ex=69e5529c&is=69e4011c&hm=10e9933917a0e18756b0a8c499a051f24e19a8c40e223d6a425655b29743f391&') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+  }
+
+  #app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 12px;
+  }
+
+  /* 첫 페이지 스타일 */
+  #main-page {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+  }
+  #main-page h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+  #main-page p {
+    font-size: 1.4rem;
+    max-width: 600px;
+    line-height: 1.5;
+    color: #ddd;
+  }
+  #button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 40px;
+    width: 250px;
+  }
+  #button-group button {
+    background-color: #fff;
+    color: #000;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  #button-group button:hover {
+    background-color: #222;
+    color: #fff;
+  }
+
+  /* 콘텐츠 페이지 스타일 */
+  #content-page {
+    flex-grow: 1;
+    display: none;
+    flex-direction: column;
+    padding-top: 10px;
+    overflow-y: auto;
+    align-items: center;
+    color: #eee;
+  }
+  #content-page h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #fff;
+    padding-bottom: 10px;
+    width: 100%;
+    text-align: center;
+  }
+  #content-page p {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    max-width: 700px;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  #content-page img {
+    max-width: 80%;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    margin-bottom: 25px;
+  }
+
+  #back-btn {
+    width: 150px;
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: none;
+    background-color: #fff;
+    color: #000;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  #back-btn:hover {
+    background-color: #222;
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+  <div id="app">
+    <!-- 첫 페이지 -->
+    <section id="main-page">
+      <h1>사미라 공략 사이트에 오신 것을 환영합니다</h1>
+      <p>이 사이트는 리그 오브 레전드의 챔피언 사미라의 다양한 공략법, 콤보, 룬, 템트리를 소개합니다.  
+      원하는 메뉴를 아래 버튼에서 선택해주세요.</p>
+      <div id="button-group">
+        <button data-page="guide">사미라 공략</button>
+        <button data-page="combo">콤보</button>
+        <button data-page="runes">룬</button>
+        <button data-page="items">템트리</button>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 페이지 -->
+    <section id="content-page">
+      <h2 id="content-title"></h2>
+      <img id="content-img" src="" alt="내용 이미지" />
+      <p id="content-text"></p>
+      <button id="back-btn">뒤로가기</button>
+    </section>
+  </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const contentData = {
+      guide: {
+        title: '사미라 공략',
+        img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Samira_0.jpg',
+        text: '사미라는 빠른 이동과 강력한 화력을 자랑하는 원거리 딜러입니다. 위치 선정과 스킬 연계가 중요하며, 적의 CC에 주의해야 합니다.'
+      },
+      combo: {
+        title: '콤보',
+        img: 'https://cdn.discordapp.com/attachments/1494357157573820518/1495186099906150461/image.png?ex=69e55411&is=69e40291&hm=74a86e51710267d8b95cd4e7a69dae8eeb5e382d82fc1e4614d2401983611d7d&',
+        text: '기본 콤보입니다. 이동과 공격 타이밍을 잘 조절하는 것이 핵심입니다.'
+      },
+      runes: {
+        title: '룬',
+        img: 'https://cdn.discordapp.com/attachments/1494357157573820518/1495186981594861588/image.png?ex=69e554e3&is=69e40363&hm=d88f8c08f187f6928fc60c28ad599db55734640afd0f1cf91239d501ad76d648&',
+        text: '정밀 룬 중 "기민한 발놀림", "치명타 집중", "최후의 일격" 등이 사미라와 궁합이 좋습니다. 보조 룬으로 주문력이나 방어력도 고려하세요.'
+      },
+      items: {
+        title: '템트리',
+        img: 'https://cdn.discordapp.com/attachments/1494357157573820518/1495188481822163047/image.png?ex=69e55649&is=69e404c9&hm=b1bb6d8337030524c129e32fd635394937073180235381100759dc0fe40dec20&',
+        text: '초반에는 “도란의 검”으로 시작하고, 핵심 아이템은 “무한의 대검”, “스태틱의 단검”, “피바라기”를 빠르게 완성하는 것이 추천됩니다.'
+      }
+    };
+
+    const mainPage = document.getElementById('main-page');
+    const contentPage = document.getElementById('content-page');
+    const contentTitle = document.getElementById('content-title');
+    const contentText = document.getElementById('content-text');
+    const contentImg = document.getElementById('content-img');
+    const backBtn = document.getElementById('back-btn');
+    const buttons = document.querySelectorAll('#button-group button');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const page = btn.getAttribute('data-page');
+        const data = contentData[page];
+        contentTitle.textContent = data.title;
+        contentText.textContent = data.text;
+        contentImg.src = data.img;
+        contentImg.alt = data.title + ' 이미지';
+        mainPage.style.display = 'none';
+        contentPage.style.display = 'flex';
+      });
+    });
+
+    backBtn.addEventListener('click', () => {
+      contentPage.style.display = 'none';
+      mainPage.style.display = 'flex';
+    });
+  });
+</script>
+</body>
+</html>
